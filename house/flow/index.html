@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Oikopleura dioica house: flow simulation</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1117;--card:#161b22;--ink:#e6edf3;--mut:#a9b4c0;--grid:#2b323b;--s1:#338ced;--s2:#e76624}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}main{max-width:980px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:26px;line-height:1.25;margin:0 0 6px}h2{font-size:19px;margin:38px 0 8px}p{margin:0 0 12px;max-width:70ch}a{color:#79b8ff}.m{color:var(--mut)}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:20px 0}.k div{background:var(--card);border-radius:8px;padding:14px}.k b{display:block;font-size:25px;font-weight:600;line-height:1.2}.k span{color:var(--mut);font-size:14px}
+figure{margin:14px 0;background:var(--card);border-radius:8px;padding:14px}figcaption{color:var(--mut);font-size:14px;margin-top:8px}img,video,svg{display:block;width:100%;height:auto;border-radius:4px}
+.b{display:grid;grid-template-columns:minmax(120px,auto) 1fr;gap:9px 12px;align-items:center;font-size:15px}.b i{display:inline-block;height:20px;background:var(--s1);border-radius:0 4px 4px 0;vertical-align:middle;margin-right:8px}.b span{white-space:nowrap}
+.t{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:7px 12px 7px 0;border-bottom:1px solid var(--grid);vertical-align:top}th{color:var(--mut);font-weight:500}td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+svg text{fill:var(--ink);font:13px system-ui,sans-serif}svg .m{fill:var(--mut)}#tip{min-height:22px;font-size:14px;margin-top:6px}li{margin:0 0 6px;max-width:70ch}
+</style></head><body><main>
+<p class="m"><a href="../">Back to the moving 3D house</a></p>
+<h1>Water flow through the house of <em>Oikopleura dioica</em>: flow simulation</h1>
+<p class="m">Calculated with OpenFOAM on a rebuilt house and a scanned animal (trunk 0.88 mm, 15 °C). A model result, not a measurement, and not peer reviewed.</p>
+<div class="k"><div><b>77 ml per day</b><span>through the house if the tail nearly touches the chamber wall (15 µm gap)</span></div><div><b>23 ml per day</b><span>if the gap beside the tail is 50 µm</span></div><div><b>about 42 Pa</b><span>pressure the tail must make at 77 ml per day</span></div><div><b>about 8 seconds</b><span>from inlet to outlet (middle value)</span></div></div>
+<p>In this model, the seal between tail and chamber wall matters more than anything we changed in the house. Most of the pressure is used up in the supply passages and the exit valve, not in the filter.</p>
+<h2>Pump and house together</h2>
+<p>The tail pumps less when it has to push harder. The house needs more pressure for more flow. The flow settles where the two lines cross.</p>
+<figure><svg id="pump" viewBox="0 0 760 430" role="img" aria-label="Pressure against flow. The line of the house crosses the pump line at 77 ml per day and 42 Pa with a 15 micrometre gap, and at 23 ml per day and 12 Pa with a 50 micrometre gap."></svg><div id="tip" class="m">Point at or tap a dot to read its values.</div><figcaption>Dots: calculated pump points. Dotted: continued beyond them, so 42 Pa lies just outside the calculated range.</figcaption></figure>
+<h2>Where the pressure is used up</h2>
+<figure><div class="b" id="bars"></div></figure>
+<h2>Speed and pressure inside the house</h2>
+<figure><a href="sections.png"><img src="sections.png" width="1705" height="1364" loading="lazy" alt="Two sections through the house, each shown as speed and as pressure. Fast water in the tail chamber and exit, slow water around the filter; highest pressure at the end of the tail chamber."></a><figcaption>Two upright cuts, in the middle and 0.55 mm to the side. This run has 35 ml per day; at 77 ml per day speeds and pressures are about 2.2 times as high in the same pattern. Tap for full size.</figcaption></figure>
+<h2>Water around the beating tail</h2>
+<figure><video src="tail_pump.mp4" poster="tail_pump.png" width="1280" height="760" controls loop muted playsinline preload="none"></video><figcaption>Separate two-dimensional calculation of the tail wave, about 13 times slower than life. White dots drift with the water; they are not algae.</figcaption></figure>
+<h2>What if the guesses are wrong?</h2>
+<p>Several sizes in the house were never measured. We changed them one at a time.</p>
+<div class="t"><table><thead><tr><th>Changed</th><th>Flow with 15 µm gap</th><th>Flow with 50 µm gap</th></tr></thead><tbody id="var"></tbody></table></div>
+<p class="m">Flow in ml per day.</p>
+<h2>What to keep in mind</h2>
+<ul><li><b>The house is rebuilt from published drawings, not scanned.</b> The exit slit (0.044 mm), the space between the filter membranes (0.060 mm) and the size of the passages are our own choice.</li>
+<li>In the whole house the beating tail is replaced by an even, steady push. Its strength comes from separate calculations of the beating tail.</li>
+<li>The filter resistance (53 Pa per mm/s) is calculated from the published pore size, the resistance of the inlet net is an estimate.</li>
+<li>Not included: elastic walls, sagging membranes, filter pleats, food particles. The tail opening and the escape slot are closed.</li>
+<li>Against measurements: stretching published clearance rates to this body size gives about 230 ml per day, three times our value. That is a long stretch from a 0.14 mm animal, and the reason for the difference is open.</li></ul>
+<h2>Is the calculation right?</h2>
+<ul><li>A flat filter layer agrees with the exact answer within 1 %, a channel with 12 cells across within 2 %.</li><li>Three mesh sizes of the house (1.6, 2.8 and 4.9 million cells) give 35.9, 35.5 and 35.0 ml per day at 20 Pa: expect an error of a few percent from the mesh.</li><li>Every water path that was followed passes through a filter membrane; none slips past it.</li></ul>
+<h2>Papers</h2>
+<p>House shape and water route: Razghandi et al. 2021, <a href="https://doi.org/10.1002/jmor.21382">J. Morphol.</a>; Hiebert et al. 2023, <a href="https://doi.org/10.1098/rsif.2023.0404">J. R. Soc. Interface</a> (also tail wave, 6.5 beats per second at 15 °C, and the clearance formula they take from Broms &amp; Tiselius 2003).</p>
+</main><script>
+const D={"R": 0.5435745684408896, "pump": [{"name": "15 \u00b5m", "pts": [[92.9, 0.0], [91.0, 5.0], [77.3, 40.0]], "line": [[92.9, 0.0], [91.0, 5.0], [77.3, 40.0]], "ext": [[77.3, 40.0], [68.68857142857142, 62.0]], "work": [76.65001716232943, 41.665]}, {"name": "50 \u00b5m", "pts": [[82.7, 0.0], [58.1, 5.0], [9.1, 15.0]], "line": [[82.7, 0.0], [58.1, 5.0], [9.1, 15.0], [0.0, 16.870888157894736]], "ext": [], "work": [22.547044529977427, 12.256]}], "share": [["Inlet nets and funnels", 4.103401620403562], ["End of the tail chamber", 13.752986099745963], ["Supply passages", 33.246449541685166], ["Into the filter", 2.93317793456221], ["Through the filter membranes", 14.73030736999752], ["Exit valve", 31.23367743360558]], "vary": [["Nothing", 76.65001716232943, 22.547044529977427], ["Filter lets water through more easily (resistance x 0.3)", 79.76402646247776, 26.897969589316464], ["Filter clogged (x 3)", 71.47260426398631, 17.342751251448966], ["Filter clogged (x 10)", 60.163673137470056, 10.558318546451131], ["Inlet net clogged (x 10)", 75.45049044836145, 21.155084079612344], ["Inlet net clogged (x 100)", 65.35481600285554, 13.137689615094727], ["Exit slit half as high (0.022 mm)", 70.12161118643435, 16.27020415191049], ["Exit slit twice as high (0.088 mm)", 79.70121086214945, 26.799261524098203], ["Exit slit four times as high (0.176 mm)", 80.66401267590285, 28.405751168677536], ["Filter membranes closer together (0.040 mm)", 73.84546370599168, 19.481410269518424], ["Filter membranes further apart (0.100 mm)", 79.79313969302169, 26.948036920171056]]};
+const $=s=>document.querySelector(s),b=$('#bars'),mx=Math.max(...D.share.map(x=>x[1]));
+b.innerHTML=D.share.map(([n,v])=>`<div>${n}</div><span><i style="width:calc((100% - 60px)*${(v/mx).toFixed(3)})"></i>${Math.round(v)} %</span>`).join('');
+$('#var').innerHTML=D.vary.map(([n,x,y])=>`<tr><td>${n}</td><td class="n">${Math.round(x)}</td><td class="n">${Math.round(y)}</td></tr>`).join('');
+const X=q=>56+q/110*690,Y=p=>382-p/70*362,L=(pts,c,w,d='')=>`<polyline points="${pts.map(([q,p])=>X(q)+','+Y(p)).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-dasharray="${d}" stroke-linecap="round"/>`,T=(q,p,s,a='middle',e='')=>`<text x="${X(q)}" y="${Y(p)}" text-anchor="${a}" ${e}>${s}</text>`;
+let h='';for(let q=0;q<=100;q+=20)h+=L([[q,0],[q,70]],'var(--grid)',1)+`<text class="m" x="${X(q)}" y="402" text-anchor="middle">${q}</text>`;for(let p=0;p<=70;p+=10)h+=L([[0,p],[110,p]],'var(--grid)',1)+`<text class="m" x="46" y="${Y(p)+4}" text-anchor="end">${p}</text>`;
+h+=`<text class="m" x="${X(55)}" y="424" text-anchor="middle">Water through the house (ml per day)</text><text class="m" x="14" y="200" transform="rotate(-90 14 200)" text-anchor="middle">Pressure (Pa)</text>`;
+h+=L([[0,0],[100,100*D.R]],'var(--ink)',2.5)+T(100,100*D.R+3,'the house needs');
+const dots=[];D.pump.forEach((p,i)=>{const c=['var(--s1)','var(--s2)'][i];h+=L(p.line,c,2.5)+(p.ext.length?L(p.ext,c,2.5,'1 7'):'');p.pts.forEach(([q,r])=>dots.push([q,r,c,`Tail pump, ${p.name} gap: ${q.toFixed(0)} ml per day against ${r} Pa`]))});
+h+=T(67,62.5,'tail pump, 15 µm gap','end')+T(40,10.5,'tail pump, 50 µm gap','start');
+h+=dots.map(([q,p,c,t])=>`<g data-t="${t}" tabindex="0"><circle cx="${X(q)}" cy="${Y(p)}" r="16" fill="transparent"/><circle cx="${X(q)}" cy="${Y(p)}" r="5" fill="${c}" stroke="#161b22" stroke-width="2"/></g>`).join('');
+D.pump.forEach((p,i)=>{const[q,r]=p.work;h+=`<circle cx="${X(q)}" cy="${Y(r)}" r="9" fill="none" stroke="var(--ink)" stroke-width="2.5" pointer-events="none"/>`+(i?T(q-1,r+5.5,`${q.toFixed(0)} ml per day, ${r.toFixed(0)} Pa`,'middle','font-weight="600"'):T(q-3,r+2,`${q.toFixed(0)} ml per day, ${r.toFixed(0)} Pa`,'end','font-weight="600"'))});
+$('#pump').innerHTML=h;document.querySelectorAll('#pump g').forEach(g=>{const f=()=>$('#tip').textContent=g.dataset.t;g.onpointerenter=g.onclick=g.onfocus=f});
+</script></body></html>
